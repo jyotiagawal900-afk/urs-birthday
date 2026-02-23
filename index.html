@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sis! ❤️</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffb3c1;
+            --bg: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg);
+            color: #590d22;
+            text-align: center;
+        }
+
+        section { padding: 40px 20px; display: none; min-height: 80vh; }
+        .active { display: block; animation: fadeIn 0.8s ease-in; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            /* --- IMAGE EDITING POINTS (CSS) --- */
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .gallery img {
+            /* This makes all your photos the same size automatically */
+            width: 100px; 
+            height: 150px; 
+            object-fit: cover; /* Prevents stretching */
+            border: 8px solid white;
+            border-radius: 20px; /* Rounded corners */
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease; /* Smooth hover effect */
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05); /* Zooms in slightly when she hovers */
+            border-color: var(--soft-pink);
+        }
+
+        /* Quiz Box */
+        .quiz-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        /* Video & Photos */
+        video { width: 90%; max-width: 500px; border-radius: 15px; border: 5px solid white; }
+        
+        .gallery img {
+            width: 200px;
+            height: 250px;
+            object-fit: cover;
+            margin: 15px;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover { transform: scale(1.05); }
+
+        /* Balloons */
+        .balloon {
+            position: fixed;
+            bottom: -100px;
+            width: 40px;
+            height: 55px;
+            border-radius: 50%;
+            z-index: 100;
+            animation: float Up 8s linear infinite;
+        }
+      
+
+        @keyframes floatUp {
+            to { transform: translateY(-120vh); }
+        }
+    </style>
+</head>
+<body>
+    
+
+    <audio id="bgMusic" loop>
+        <source src="test.mp3" type="audio/mpeg">
+    </audio>
+
+    <section id="step1" class="active">
+        <div style="font-size: 100px;">🧸</div>
+        <h1>Happy Birthday to my Favorite Person!</h1>
+        <p>I've built something special for you. Ready?</p>
+        <button class="btn" onclick="startExperience()">Start the Surprise ✨</button>
+    </section>
+
+    <section id="step2">
+        <h2>Sibling Challenge! 🧩</h2>
+        <div class="quiz-card">
+            <p id="qText">Question 1: What is our favorite thing to do together?</p>
+            <input type="text" id="ansInput" placeholder="Your answer...">
+            <br>
+            <button class="btn" onclick="checkQuiz()">Submit</button>
+        </div>
+    </section>
+
+    <section id="step3">
+        <h2>A Little Flashback 🎥</h2>
+        <p>Every moment with you is a memory I treasure.</p>
+        <video id="bdayVideo" controls>
+            <source src="WhatsApp Video 2026-02-23 at 8.18.04 PM.mp4" type="video/mp4">
+            Your video is loading...
+        </video>
+        <br>
+        <button class="btn" onclick="nextStep(4)">One More Thing... ❤️</button>
+    </section>
+
+    <section id="step4">
+        <h2>Ours Memories 📸</h2>
+        <div class="gallery">
+            <img src="IMG-20250727-WA0016.jpg" alt="Memory 1">
+            <img src="WhatsApp Image 2026-02-11 at 9.13.53 PM.jpeg" alt="Memory 2">
+            <img src="WhatsApp Image 2026-02-15 at 7.34.53 PM.jpeg" alt="Memory 3" >
+            <img src="IMG-20250422-WA0030.jpg" alt="Memory 4">
+            <img src="IMG-20250411-WA0029.jpg" alt="Memory 5">
+            <img src="IMG-20250518-WA0003.jpg" alt="Memory 6"> 
+            <img src="IMG-20250423-WA0028.jpg" alt="Memory 7">
+            <img src="WhatsApp Image 2026-02-17 at 3.57.18 PM.jpeg"alt="Memory 8">
+        </div>
+
+        <div style="max-width: 600px; margin: 30px auto; background: white; padding: 20px; border-radius: 15px;">
+            <h3>To my dear Sister,</h3>
+            <p>I miss you so much every single day. Even when we fight or don't talk for a bit, you are the first person I want to share my news with. You are strong, beautiful, and kind. I hope this year brings you all the happiness you deserve! and your special day will always be special as you </p>
+            <p><strong>With all my love,</strong><br>Your Sibling</p>
+            <div style="font-size: 40px;">🎂🎈🎁</div>
+        </div>
+    </section>
+
+    <script>
+        const music=document.getElementById('bgMusic');
+        let qIndex=0;
+        const quizData = [
+            { q: "What is our favorite thing to do together?", a: "talk" }, // Change 'talk' to your answer
+            { q: "What is my nickname for you?", a: "bhikari" },
+            { q: "How much do I love you? (A lot/Infinite)", a: "infinite" }
+        ];
+        function startExperience(){
+            console.log("Button Clicked!"); // Console mein check karne ke liye
+        music.play().then(() => {
+            console.log("Music is playing");
+        }).catch(e => {
+            alert("Music file nahi mili! Check file name.");
+        });
+        nextStep(2);
+            
+        }
+        function nextStep(num) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + num).classList.add('active');
+            if(num === 4) startBalloons();
+        }
+function checkQuiz() {
+        const inputElement = document.getElementById('ansInput');
+        const userAns = inputElement.value.toLowerCase().trim();
+        
+        if(userAns === quizData[qIndex].a) {
+            qIndex++;
+            if(qIndex < quizData.length) {
+                document.getElementById('qText').innerText = quizData[qIndex].q;
+                inputElement.value = "";
+            } else {
+                nextStep(3);
+            }
+
+
+            }else{
+                alert("Wrong Answer! Dhyan se socho..🥴")
+            }
+        }
+
+        function startBalloons() {
+            for(let i=0; i<30; i++) {
+                setTimeout(() => {
+                    const b = document.createElement('div');
+                    b.className = 'balloon';
+                    b.style.left = Math.random() * 100 + 'vw';
+                    b.style.background = `hsl(${Math.random() * 360}, 70%, 70%)`;
+                    document.body.appendChild(b);
+                }, i * 300);
+            }
+        }
+    </script>
+</body>
+</html>
